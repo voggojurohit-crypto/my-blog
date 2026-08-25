@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Developer Blog</title>
+
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>My Developer Blog</h1>
+
+        <p>
+            Thoughts, experiences and lessons from my coding journey.
+        </p>
+
+        <a href="/create" class="create-btn">
+            + Create Blog
+        </a>
+    </header>
+
+
+    <main class="blog-container">
+
+        <% if (blogs.length === 0) { %>
+
+            <p>No blogs available.</p>
+
+        <% } %>
+
+
+        <% blogs.forEach(blog => { %>
+
+            <article class="blog-card">
+
+                <h2>
+                    <%= blog.title %>
+                </h2>
+
+                <p class="date">
+                    <%= blog.date %> · By <%= blog.author %>
+                </p>
+
+                <p class="excerpt">
+                    <%= blog.content.length > 180
+                        ? blog.content.substring(0, 180) + "..."
+                        : blog.content
+                    %>
+                </p>
+
+
+                <div class="blog-actions">
+
+                    <a
+                        href="/post/<%= blog.id %>"
+                        class="read-more"
+                    >
+                        Read More →
+                    </a>
+
+
+                    <a
+                        href="/edit/<%= blog.id %>"
+                        class="edit-btn"
+                    >
+                        Edit
+                    </a>
+
+
+                    <form
+                        action="/delete/<%= blog.id %>"
+                        method="POST"
+                    >
+
+                        <button
+                            type="submit"
+                            class="delete-btn"
+                            onclick="return confirm('Are you sure you want to delete this blog?')"
+                        >
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+        <% }) %>
+
+    </main>
+
+</body>
+
+</html>
